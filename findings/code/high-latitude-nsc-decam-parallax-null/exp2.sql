@@ -1,0 +1,1 @@
+select ra,dec,elat,glat,mjd,expnum,exptime,filter,fwhm,depth95,depth10sig,nmeas,exposure from nsc_dr2.exposure where abs(elat)>40 and abs(glat)>20 and exptime>=50 and fwhm<1.8 and filter in ('g','r','i','z') and instrument='c4d'

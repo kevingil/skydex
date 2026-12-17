@@ -1,0 +1,1 @@
+select ra,dec,mag_auto_g,mag_auto_r,mag_auto_i,mag_auto_z,spread_model_r from des_dr2.main where q3c_radial_query(ra,dec,72,-49,0.24) and mag_auto_r<24.5

@@ -1,0 +1,1 @@
+select expnum,ccdnum,band,tag,flag,imagename from des_dr2.y6_gold_zeropoint where expnum in (233630,253909,277024,406544,589386)

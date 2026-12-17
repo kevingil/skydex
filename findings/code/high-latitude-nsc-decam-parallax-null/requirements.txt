@@ -1,0 +1,9 @@
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.2.3
+astropy==8.0.3
+fitsio==1.4.2
+sep==1.4.1
+requests==2.34.2
+matplotlib==3.10.8
+PyYAML==6.0.5

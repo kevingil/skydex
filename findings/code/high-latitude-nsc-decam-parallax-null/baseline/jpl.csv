@@ -1,0 +1,7 @@
+position,url,status,n_first,n_second,nearest_second_arcsec
+Eris,https://ssd-api.jpl.nasa.gov/sb_ident.api?mpc-code=W84&obs-time=2013-09-09_08%3A41%3A09&fov-ra-center=01-42-42.18&fov-dec-center=M03-23-33.77&fov-ra-hwidth=0.16&fov-dec-hwidth=0.1&two-pass=true&sb-class=TNO&mag-required=false,200,1488,2,0.0449
+1,https://ssd-api.jpl.nasa.gov/sb_ident.api?mpc-code=W84&obs-time=2013-09-13_09%3A18%3A13&fov-ra-center=03-37-20.22&fov-dec-center=M54-18-11.78&fov-ra-hwidth=0.16&fov-dec-hwidth=0.1&two-pass=true&sb-class=TNO&mag-required=false,200,855,0,
+2,https://ssd-api.jpl.nasa.gov/sb_ident.api?mpc-code=W84&obs-time=2013-11-14_07%3A57%3A28&fov-ra-center=03-34-58.28&fov-dec-center=M54-33-41.92&fov-ra-hwidth=0.16&fov-dec-hwidth=0.1&two-pass=true&sb-class=TNO&mag-required=false,200,834,0,
+3,https://ssd-api.jpl.nasa.gov/sb_ident.api?mpc-code=W84&obs-time=2014-01-23_02%3A59%3A05&fov-ra-center=03-32-14.43&fov-dec-center=M54-24-08.98&fov-ra-hwidth=0.16&fov-dec-hwidth=0.1&two-pass=true&sb-class=TNO&mag-required=false,200,818,0,
+4,https://ssd-api.jpl.nasa.gov/sb_ident.api?mpc-code=W84&obs-time=2015-02-05_03%3A17%3A31&fov-ra-center=03-30-31.01&fov-dec-center=M54-30-41.03&fov-ra-hwidth=0.16&fov-dec-hwidth=0.1&two-pass=true&sb-class=TNO&mag-required=false,200,712,0,
+5,https://ssd-api.jpl.nasa.gov/sb_ident.api?mpc-code=W84&obs-time=2016-11-04_05%3A22%3A01&fov-ra-center=03-30-51.79&fov-dec-center=M55-05-16.45&fov-ra-hwidth=0.16&fov-dec-hwidth=0.1&two-pass=true&sb-class=TNO&mag-required=false,200,540,0,

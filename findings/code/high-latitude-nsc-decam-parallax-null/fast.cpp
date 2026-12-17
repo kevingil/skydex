@@ -1,0 +1,40 @@
+#include <cstdint>
+#include <cmath>
+#include <algorithm>
+#include <cstring>
+// 18 discovery maps. Encoded pixel = valid * 1024 + clipped score * 6.
+extern "C" void stack(int16_t* data,int stride,int width,int height,int nt,int* offset,int16_t* maxscore,int* arg){
+ const int N=18;
+ int16_t threshold[19]; for(int i=0;i<=N;i++) threshold[i]=i<12?2000:ceil(7.*6.*sqrt(i));
+ for(int k=0;k<nt;k++){
+  const int* b=offset+N*k;
+  const int16_t* ptr[N];
+  for(int j=0;j<N;j++)ptr[j]=data+b[j];
+  for(int y=0;y<height;y++){
+   const int n=y*stride;
+   for(int x=0;x<width;x+=32){
+    alignas(64) int16_t tmp[32]={0};
+    for(int j=0;j<N;j++){
+     auto p=ptr[j]+n+x;
+     #pragma GCC ivdep
+     for(int u=0;u<32;u++)tmp[u]+=p[u];
+    }
+    unsigned any=0;
+    #pragma omp simd reduction(|:any)
+    for(int u=0;u<32;u++){
+     int16_t t=tmp[u]; int16_t count=(t+512)>>10;
+     int16_t score=t-(count<<10);
+     any|=(count>=12 && score>=145);
+    }
+    if(!any)continue;
+    for(int u=0;u<32;u++){
+     int t=tmp[u],count=(t+512)>>10,score=t-(count<<10);
+     if(score<threshold[count])continue;
+     int id=y*width+x+u;
+     int rank=round(100.*score/sqrt(count));
+     if(rank>maxscore[id]){maxscore[id]=rank;arg[id]=k;}
+    }
+   }
+  }
+ }
+}

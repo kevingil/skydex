@@ -1,0 +1,1 @@
+select ra,dec,gmag,rmag,imag,zmag,asemi,bsemi,class_star,ndet from nsc_dr2.object where q3c_radial_query(ra,dec,99.85,-51.035,0.25) and ndet>=5 and flags<4 and rmag between 16 and 22
