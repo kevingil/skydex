@@ -35,6 +35,7 @@ reproduce:
     - {path: findings/code/spt0411-euclid-pair/block2.csv, label: "block2.csv"}
     - {path: findings/code/spt0411-euclid-pair/block3.csv, label: "block3.csv"}
     - {path: findings/code/spt0411-euclid-pair/centers.csv, label: "centers.csv"}
+    - {path: findings/code/spt0411-euclid-pair/compact.csv, label: "compact.csv"}
     - {path: findings/code/spt0411-euclid-pair/controls.csv, label: "controls.csv"}
     - {path: findings/code/spt0411-euclid-pair/controls.py, label: "controls.py"}
     - {path: findings/code/spt0411-euclid-pair/figure.py, label: "figure.py"}

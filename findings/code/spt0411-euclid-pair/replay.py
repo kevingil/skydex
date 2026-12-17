@@ -48,25 +48,27 @@ def templates():
 
 
 def stellar_block(j):
-    products = {int(t["start"]): t for t in read("products.csv") if int(t["j"]) == j}
+    row = read("compact.csv")[j]
     reg = next(r for r in read("inputs.csv") if int(r["j"]) == j)
+    assert int(row["j"]) == j
+    with fetch(row) as hd:
+        h = hd[0].header
+        assert " ".join(h[k] for k in h if k.startswith("PROV")) == reg["raw"]
+        a = hd["DATA"].data
+        assert hashlib.sha256(a.tobytes()).hexdigest() == row["science"]
+        w = WCS(hd["DATA"].header)
+        assert w.wcs.ctype[2] == "AWAV"
+        sky = WCS(fits.Header.fromstring(w.celestial.to_header().tostring()))
+        xy = np.array(sky.all_world2pix(62.814926, -48.315190, 0))
+        xy -= [float(reg[k]) for k in ("dx", "dy")]
+        wave = w.spectral.pixel_to_world_values(np.arange(len(a))) * 1e10
 
-    def load(index, start):
-        row = products[start]
-        assert int(row["j"]) == index
-        with fetch(row) as hd:
-            a = hd["DATA"].data
-            assert hashlib.sha256(a.tobytes()).hexdigest() == row["science"]
-            h = hd[0].header
-            assert " ".join(h[k] for k in h if k.startswith("PROV")) == row["raw"]
-            w = WCS(hd["DATA"].header)
-            assert w.wcs.ctype[2] == "AWAV"
-            wave = w.spectral.pixel_to_world_values(np.arange(len(a))) * 1e10
-            sky = WCS(fits.Header.fromstring(w.celestial.to_header().tostring()))
-            xy = np.array(sky.all_world2pix(62.814926, -48.315190, 0))
-            return wave, a.astype("f"), xy - [float(reg[k]) for k in ("dx", "dy")]
+        def load(index, start):
+            assert index == j
+            keep = (wave >= start-25) & (wave <= start+250)
+            return wave[keep], a[keep].astype("f"), xy
 
-    data = extract(j, load)
+        data = extract(j, load)
     np.testing.assert_allclose(data.T, table(f"block{j}.csv"), rtol=1e-6, atol=1e-5)
     print("Matched stellar block", j)
 
