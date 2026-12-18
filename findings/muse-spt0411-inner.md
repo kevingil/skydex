@@ -68,7 +68,7 @@ data:
   usage_rules: "Based on observations collected at the European Southern Observatory under ESO programme 116.28YT.001. Credit the original observers and archive. Euclid DR1 catalog used for astrometry."
 known_check:
   date: "2026-12-18"
-  sources: ["SIMBAD", "NED", "VizieR", "Legacy Surveys DR10", "Euclid Q1 and DR1", "SPT-GMOS", "ESO telbib", "INSPIRE", "arXiv", "SkyDex"]
+  sources: ["SIMBAD", "NED", "VizieR", "Gaia DR3", "Legacy Surveys DR10", "Euclid Q1 and DR1", "SPT-GMOS", "ESO telbib", "INSPIRE", "arXiv", "SkyDex"]
   result: "The foreground lens, outer arc and northwest spiral were identified previously. SkyDex spt0411-euclid-pair is 43.5″ from A and concerns different positions, redshifts and exposures. We found no previous paired width measurement here. Search coverage is incomplete."
 reported_to: "not yet"
 ---
@@ -96,4 +96,4 @@ The peaks are **6.53″ apart** and their fitted redshifts differ by about 8 km/
 
 ## Discussion
 
-The widths include instrumental broadening and unresolved gas motions. We recognized the doublet after inspecting all nights, so the comparisons are exploratory. The outer-arc lens model and a model with two gas flows predict the later spectra almost equally well. Finer velocity maps and independent predictions of matching features could test the lens interpretation, which remains open.
+The closest Gaia DR3 entries lie 20.84″ from A and 24.49″ from B. The widths include instrumental broadening and unresolved gas motions. We recognized the doublet after inspecting all nights, so the comparisons are exploratory. The outer-arc lens model and a model with two gas flows predict the later spectra almost equally well. Finer velocity maps and independent predictions of matching features could test the lens interpretation, which remains open.
